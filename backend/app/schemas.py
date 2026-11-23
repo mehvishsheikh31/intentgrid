@@ -131,6 +131,22 @@ class WorkflowResult(BaseModel):
     error: str | None = None
 
 
+class AgentRunOut(BaseModel):
+    """One row of the workflow timeline on the ticket detail page."""
+
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    agent_name: str
+    attempt_no: int
+    status: str
+    llm_calls: int
+    duration_ms: int | None = None
+    error: str | None = None
+    output_json: dict | None = None
+    created_at: datetime
+
+
 class TicketPage(BaseModel):
     """Response of GET /api/tickets: one page of the inbox."""
 

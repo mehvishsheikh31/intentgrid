@@ -45,6 +45,7 @@ def list_tickets(
     *,
     statuses: list[str] | None = None,
     category: str | None = None,
+    loss_risk: str | None = None,
     q: str | None = None,
     limit: int = 50,
     offset: int = 0,
@@ -59,6 +60,8 @@ def list_tickets(
         conditions.append(Ticket.status.in_(statuses))
     if category:
         conditions.append(Ticket.category == category)
+    if loss_risk:
+        conditions.append(Ticket.loss_risk == loss_risk)
     if q and q.strip():
         like = f"%{_escape_like(q.strip())}%"
         conditions.append(

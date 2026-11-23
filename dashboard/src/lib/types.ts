@@ -25,3 +25,41 @@ export interface Stats {
   by_risk: { risk: "high" | "medium" | "low" | "unscored"; count: number }[];
   needs_attention: TicketListItem[];
 }
+
+export interface TicketPage {
+  items: TicketListItem[];
+  total: number;
+  limit: number;
+  offset: number;
+}
+
+export interface Ticket extends TicketListItem {
+  customer_email: string;
+  customer_phone: string | null;
+  selected_category: string;
+  message: string;
+  intent: string | null;
+  summary: string | null;
+  is_spam: boolean;
+  sentiment: string | null;
+  risk_reasons: string[] | null;
+  draft_reply: string | null;
+  final_reply: string | null;
+  compliance_status: string | null;
+  compliance_violations: unknown[] | null;
+  revision_count: number;
+  send_error: string | null;
+  sent_at: string | null;
+}
+
+export interface AgentRun {
+  id: number;
+  agent_name: string;
+  attempt_no: number;
+  status: string;
+  llm_calls: number;
+  duration_ms: number | null;
+  error: string | null;
+  output_json: Record<string, any> | null;
+  created_at: string;
+}
