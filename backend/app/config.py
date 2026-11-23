@@ -22,6 +22,9 @@ class Settings(BaseSettings):
     test_database_url: str = ""
     allowed_origins: str = ""
     internal_api_key: str = ""
+    owner_password_hash: str = ""
+    jwt_secret: str = ""
+    jwt_minutes: int = 60
     gemini_api_key: str = ""
     gemini_model: str = "gemini-3.1-flash-lite"
     discord_webhook_url: str = ""

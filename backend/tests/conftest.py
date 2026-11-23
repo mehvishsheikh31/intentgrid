@@ -47,17 +47,22 @@ def client(db):
     def override_get_db():
         yield db
 
-    old_key = settings.internal_api_key
+    from app.auth import create_token
+
+    old_key, old_secret = settings.internal_api_key, settings.jwt_secret
     settings.internal_api_key = "test-key"
+    settings.jwt_secret = "test-secret-test-secret-test-secret-123"
     limiter.enabled = False
     limiter.reset()
     app.dependency_overrides[get_db] = override_get_db
     app.dependency_overrides[get_workflow_starter] = lambda: (lambda ticket_id, claimed=False: None)
     with TestClient(app) as c:
-        c.headers["X-API-Key"] = "test-key"
+        c.headers["X-API-Key"] = "test-key"  # machine routes (/api/internal)
+        c.headers["Authorization"] = f"Bearer {create_token()[0]}"  # owner routes
         yield c
     app.dependency_overrides.clear()
     settings.internal_api_key = old_key
+    settings.jwt_secret = old_secret
     limiter.enabled = True
     limiter.reset()
 

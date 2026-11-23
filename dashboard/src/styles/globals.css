@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Colour tokens (HSL). Light is default. One accent: indigo 600. */
+  :root {
+    --background: 0 0% 98%;
+    --foreground: 240 10% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 10%;
+    --primary: 243 75% 59%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 5% 94%;
+    --secondary-foreground: 240 10% 15%;
+    --muted: 240 5% 94%;
+    --muted-foreground: 240 4% 38%;
+    --accent: 240 5% 94%;
+    --accent-foreground: 240 10% 15%;
+    --border: 240 6% 88%;
+    --input: 240 6% 82%;
+    --ring: 243 75% 59%;
+
+    /* Meaning colours: red = high risk / failed, amber = medium / pending, green = low / sent */
+    --danger: 0 72% 45%;
+    --danger-soft: 0 86% 97%;
+    --danger-foreground: 0 70% 35%;
+    --warning: 32 95% 44%;
+    --warning-soft: 48 96% 94%;
+    --warning-foreground: 26 90% 30%;
+    --success: 142 72% 29%;
+    --success-soft: 138 70% 95%;
+    --success-foreground: 142 72% 24%;
+  }
+
+  .dark {
+    --background: 240 10% 6%;
+    --foreground: 0 0% 96%;
+    --card: 240 8% 9%;
+    --card-foreground: 0 0% 96%;
+    --popover: 240 8% 9%;
+    --popover-foreground: 0 0% 96%;
+    --primary: 243 85% 68%;
+    --primary-foreground: 240 10% 6%;
+    --secondary: 240 6% 15%;
+    --secondary-foreground: 0 0% 96%;
+    --muted: 240 6% 15%;
+    --muted-foreground: 240 5% 68%;
+    --accent: 240 6% 15%;
+    --accent-foreground: 0 0% 96%;
+    --border: 240 6% 20%;
+    --input: 240 6% 26%;
+    --ring: 243 85% 68%;
+
+    --danger: 0 84% 62%;
+    --danger-soft: 0 50% 14%;
+    --danger-foreground: 0 90% 82%;
+    --warning: 38 92% 56%;
+    --warning-soft: 35 60% 13%;
+    --warning-foreground: 44 95% 76%;
+    --success: 142 60% 50%;
+    --success-soft: 142 40% 12%;
+    --success-foreground: 142 70% 76%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background font-sans text-sm text-foreground antialiased;
+  }
+
+  /* Visible focus ring for keyboard users */
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+
+  /* Respect reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

@@ -13,26 +13,36 @@ VALID = {
 }
 
 
-def test_owner_endpoint_without_key_returns_401(client):
-    client.headers.pop("X-API-Key")
+def test_owner_endpoint_without_token_returns_401(client):
+    client.headers.pop("Authorization")
     assert client.get("/api/tickets").status_code == 401
     assert client.get("/api/tickets/1").status_code == 401
     assert client.post("/api/tickets/1/approve").status_code == 401
 
 
-def test_owner_endpoint_with_wrong_key_returns_401(client):
-    r = client.get("/api/tickets", headers={"X-API-Key": "wrong"})
+def test_owner_endpoint_with_wrong_token_returns_401(client):
+    r = client.get("/api/tickets", headers={"Authorization": "Bearer not-a-real-token"})
     assert r.status_code == 401
-    assert r.json() == {"detail": "Invalid or missing API key"}
 
 
-def test_owner_endpoint_with_empty_server_key_is_locked(client):
-    settings.internal_api_key = ""
-    assert client.get("/api/tickets", headers={"X-API-Key": ""}).status_code == 401
+def test_api_key_no_longer_opens_owner_routes(client):
+    client.headers.pop("Authorization")
+    assert client.get("/api/tickets", headers={"X-API-Key": "test-key"}).status_code == 401
+
+
+def test_owner_endpoint_with_empty_server_secret_is_locked(client):
+    settings.jwt_secret = ""
+    assert client.get("/api/tickets").status_code == 401
+
+
+def test_internal_route_still_uses_api_key(client):
+    client.headers.pop("Authorization")
+    assert client.post("/api/internal/reprocess-stuck", headers={"X-API-Key": "wrong"}).status_code == 401
 
 
 def test_public_endpoints_need_no_key(client):
     client.headers.pop("X-API-Key")
+    client.headers.pop("Authorization")
     assert client.get("/api/health").status_code == 200
     assert client.post("/api/contact", json=VALID).status_code == 201
 

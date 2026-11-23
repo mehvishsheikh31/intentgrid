@@ -132,7 +132,7 @@ def test_reprocess_refused_for_other_statuses(client, db, recorder, status):
 def test_reprocess_unknown_ticket_and_auth(client, db, recorder):
     assert client.post("/api/tickets/999999/reprocess").status_code == 404
     t = make_ticket(db, "workflow_failed")
-    assert client.post(f"/api/tickets/{t.id}/reprocess", headers={"X-API-Key": "wrong"}).status_code == 401
+    assert client.post(f"/api/tickets/{t.id}/reprocess", headers={"Authorization": "Bearer wrong"}).status_code == 401
 
 
 # ---------- POST /api/internal/reprocess-stuck ----------
