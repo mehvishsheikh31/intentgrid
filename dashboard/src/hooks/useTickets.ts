@@ -28,7 +28,13 @@ export function useTickets(f: TicketFilters) {
 }
 
 export function useTicket(id: string | undefined) {
-  return useQuery({ queryKey: ["ticket", id], queryFn: () => api<Ticket>(`/api/tickets/${id}`), enabled: !!id });
+  return useQuery({
+    queryKey: ["ticket", id],
+    queryFn: () => api<Ticket>(`/api/tickets/${id}`),
+    enabled: !!id,
+    // While the agents work or the email is sending, check again every 3 seconds.
+    refetchInterval: (q) => (["received", "processing", "approved_sending"].includes(q.state.data?.status ?? "") ? 3000 : false),
+  });
 }
 
 export function useTicketRuns(id: string | undefined) {

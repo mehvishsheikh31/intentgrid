@@ -6,6 +6,7 @@ import { RiskCard } from "@/components/agents/RiskCard";
 import { UnderstandingCard } from "@/components/agents/UnderstandingCard";
 import { WorkflowTimeline } from "@/components/agents/WorkflowTimeline";
 import { StatusBadge } from "@/components/tickets/badges";
+import { DraftEditor } from "@/components/tickets/DraftEditor";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -60,8 +61,6 @@ export default function TicketDetail() {
     );
   }
 
-  const draft = (t.final_reply ?? t.draft_reply)?.split("{{customer_name}}").join(t.customer_name) ?? null;
-
   return (
     <div className="space-y-4">
       {back}
@@ -99,20 +98,7 @@ export default function TicketDetail() {
             </CardContent>
           </Card>
 
-          <Card>
-            <CardHeader>
-              <CardTitle>{t.final_reply ? "Reply (edited)" : "Draft reply"}</CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-3 text-sm">
-              {draft ? (
-                <p className="whitespace-pre-wrap break-words rounded-md border bg-muted/40 p-3">{draft}</p>
-              ) : (
-                <p className="text-muted-foreground">No draft yet.</p>
-              )}
-              {t.send_error && <p role="alert" className="text-danger-foreground">Send error: {t.send_error}</p>}
-              <p className="text-xs text-muted-foreground">Editing and approving come in the next step.</p>
-            </CardContent>
-          </Card>
+          <DraftEditor ticket={t} />
         </div>
 
         {/* Right: the four agents and the timeline */}
