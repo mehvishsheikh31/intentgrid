@@ -5,6 +5,8 @@ import Inbox from "./pages/Inbox";
 import Login from "./pages/Login";
 import Overview from "./pages/Overview";
 import Placeholder from "./pages/Placeholder";
+import Settings from "./pages/Settings";
+import Policies from "./pages/Policies";
 import Styleguide from "./pages/Styleguide";
 import TicketDetail from "./pages/TicketDetail";
 
@@ -18,8 +20,8 @@ export default function App() {
           <Route path="/" element={<Overview />} />
           <Route path="/inbox" element={<Inbox />} />
           <Route path="/inbox/:id" element={<TicketDetail />} />
-          <Route path="/policies" element={<Placeholder title="Policies" note="Policy editor arrives in step 6.8." />} />
-          <Route path="/settings" element={<Placeholder title="Settings" note="Settings arrive in step 6.9." />} />
+          <Route path="/policies" element={<Policies />} />
+          <Route path="/settings" element={<Settings />} />
           <Route path="*" element={<Placeholder title="Page not found" note="This page does not exist." />} />
         </Route>
       </Route>

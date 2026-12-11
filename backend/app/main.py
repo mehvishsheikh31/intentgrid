@@ -4,7 +4,7 @@ from slowapi.errors import RateLimitExceeded
 
 from app.auth import require_owner
 from app.config import settings
-from app.routers import auth, contact, discord, internal, reprocess, stats, tickets
+from app.routers import auth, contact, discord, internal, policies, reprocess, stats, tickets
 from app.security import (
     limiter,
     rate_limit_handler,
@@ -32,6 +32,7 @@ app.include_router(tickets.router, dependencies=[Depends(require_owner)])
 app.include_router(reprocess.router, dependencies=[Depends(require_owner)])
 app.include_router(discord.router, dependencies=[Depends(require_owner)])
 app.include_router(stats.router, dependencies=[Depends(require_owner)])
+app.include_router(policies.router, dependencies=[Depends(require_owner)])
 # Machine route (cron job): still uses the API key.
 app.include_router(internal.router, dependencies=[Depends(require_api_key)])
 

@@ -8,6 +8,11 @@ from integrations.discord import send_ticket_alert
 router = APIRouter(prefix="/api/discord", tags=["discord"])
 
 
+@router.get("/status")
+def discord_status():
+    return {"configured": bool(settings.discord_webhook_url)}
+
+
 @router.post("/test")
 def discord_test():
     """Sends a sample alert so the owner can check the webhook (used by the dashboard in Phase 6)."""
