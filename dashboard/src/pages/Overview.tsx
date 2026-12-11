@@ -12,14 +12,14 @@ import { cn } from "@/lib/utils";
 
 function StatCard({ label, value, icon: Icon, tone }: { label: string; value: number; icon: LucideIcon; tone: string }) {
   return (
-    <Card>
-      <CardContent className="flex items-center justify-between p-4">
+    <Card className="transition-shadow hover:shadow-md">
+      <CardContent className="flex items-center justify-between p-5">
         <div>
-          <p className="text-xs text-muted-foreground">{label}</p>
-          <p className="mt-1 font-mono text-2xl font-semibold">{value}</p>
+          <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{label}</p>
+          <p className="mt-2 font-mono text-3xl font-semibold tracking-tight">{value}</p>
         </div>
-        <div className={cn("grid size-9 place-items-center rounded-lg", tone)}>
-          <Icon className="size-4" aria-hidden="true" />
+        <div className={cn("grid size-11 place-items-center rounded-xl", tone)}>
+          <Icon className="size-5" aria-hidden="true" />
         </div>
       </CardContent>
     </Card>
@@ -52,7 +52,15 @@ export default function Overview() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-semibold">Overview</h1>
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-semibold tracking-tight">Overview</h1>
+          <p className="mt-1 text-sm text-muted-foreground">Live summary of customer messages handled by your agents.</p>
+        </div>
+        <Button variant="outline" size="sm" onClick={() => refetch()} disabled={isFetching}>
+          <RefreshCw className={cn(isFetching && "animate-spin")} /> Refresh
+        </Button>
+      </div>
 
       {isLoading && <OverviewSkeleton />}
 

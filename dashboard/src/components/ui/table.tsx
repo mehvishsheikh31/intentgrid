@@ -8,7 +8,7 @@ export const Table = ({ className, ...props }: HTMLAttributes<HTMLTableElement>)
 );
 
 export const TableHeader = ({ className, ...props }: HTMLAttributes<HTMLTableSectionElement>) => (
-  <thead className={cn("[&_tr]:border-b", className)} {...props} />
+  <thead className={cn("bg-muted/40 [&_tr]:border-b", className)} {...props} />
 );
 
 export const TableBody = ({ className, ...props }: HTMLAttributes<HTMLTableSectionElement>) => (
@@ -20,9 +20,9 @@ export const TableRow = ({ className, ...props }: HTMLAttributes<HTMLTableRowEle
 );
 
 export const TableHead = ({ className, ...props }: ThHTMLAttributes<HTMLTableCellElement>) => (
-  <th className={cn("h-10 px-3 text-left align-middle text-xs font-medium text-muted-foreground", className)} {...props} />
+  <th className={cn("h-10 px-4 text-left align-middle text-xs font-medium uppercase tracking-wide text-muted-foreground", className)} {...props} />
 );
 
 export const TableCell = ({ className, ...props }: TdHTMLAttributes<HTMLTableCellElement>) => (
-  <td className={cn("px-3 py-3 align-middle", className)} {...props} />
+  <td className={cn("px-4 py-3.5 align-middle", className)} {...props} />
 );

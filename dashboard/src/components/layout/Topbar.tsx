@@ -1,5 +1,5 @@
 import * as DialogPrimitive from "@radix-ui/react-dialog";
-import { LogOut, Menu, Moon, PanelLeft, Search, Sun, User, X } from "lucide-react";
+import { LogOut, Menu, Moon, PanelLeft, Search, Sun, X } from "lucide-react";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTheme } from "@/components/theme-provider";
@@ -29,7 +29,7 @@ export function Topbar({ onToggleSidebar }: { onToggleSidebar: () => void }) {
   }
 
   return (
-    <header className="flex h-14 shrink-0 items-center gap-2 border-b bg-card px-3 md:px-4">
+    <header className="flex h-14 shrink-0 items-center gap-2 border-b bg-card/80 px-3 backdrop-blur md:px-4">
       {/* Mobile: slide-over menu */}
       <DialogPrimitive.Root open={menuOpen} onOpenChange={setMenuOpen}>
         <DialogPrimitive.Trigger asChild>
@@ -77,8 +77,10 @@ export function Topbar({ onToggleSidebar }: { onToggleSidebar: () => void }) {
         </Button>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Button variant="ghost" size="icon" aria-label="Owner menu">
-              <User />
+            <Button variant="ghost" size="icon" aria-label="Owner menu" className="rounded-full">
+              <span className="grid size-7 place-items-center rounded-full bg-primary text-xs font-semibold text-primary-foreground">
+                O
+              </span>
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end">

@@ -57,7 +57,10 @@ export default function Inbox() {
 
   return (
     <div className="space-y-4">
-      <h1 className="text-2xl font-semibold">Inbox</h1>
+      <div>
+        <h1 className="text-2xl font-semibold tracking-tight">Inbox</h1>
+        <p className="mt-1 text-sm text-muted-foreground">Review, edit and approve the replies drafted by your agents.</p>
+      </div>
 
       <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <Tabs label="Ticket status" value={tab} onChange={(v) => update({ tab: v })} items={TAB_ITEMS} />
