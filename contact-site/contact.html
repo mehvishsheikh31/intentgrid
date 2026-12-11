@@ -11,7 +11,7 @@
 <body>
 <nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top">
   <div class="container">
-    <a class="navbar-brand fw-bold brand" href="index.html"><i class="bi bi-cpu-fill me-1"></i>TechNest</a>
+    <a class="navbar-brand fw-bold brand" href="index.html"><span class="brand-mark" aria-hidden="true"><i class="bi bi-cpu-fill"></i></span>TechNest</a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle menu">
       <span class="navbar-toggler-icon"></span>
     </button>
@@ -20,29 +20,33 @@
         <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
         <li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
         <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
-        <li class="nav-item ms-lg-2"><a class="btn btn-brand btn-sm" href="contact.html">Contact support</a></li>
+        <li class="nav-item ms-lg-2 nav-cta-item"><a class="btn btn-brand btn-sm nav-cta active" aria-current="page" href="contact.html">Contact support</a></li>
       </ul>
     </div>
   </div>
 </nav>
-<main class="container py-4">
-  <h1 class="h2">Contact support</h1>
-  <p class="text-secondary">Tell us what you need. We reply within one business day.</p>
+<header class="page-header">
+  <div class="container">
+    <h1 class="page-title">Contact support</h1>
+    <p class="page-lead">Tell us what you need. We reply within one business day.</p>
+  </div>
+</header>
+<main class="container page-main">
   <div class="row g-4">
     <div class="col-lg-5">
-      <div class="card h-100"><div class="card-body">
-        <h2 class="h5">Reach us</h2>
-        <ul class="list-unstyled mb-0">
-          <li class="mb-2"><i class="bi bi-envelope me-2 text-brand"></i>support@technest.example</li>
-          <li class="mb-2"><i class="bi bi-telephone me-2 text-brand"></i>+91 98765 43210</li>
-          <li class="mb-2"><i class="bi bi-clock me-2 text-brand"></i>Mon to Sat, 10:00 to 19:00 IST</li>
-          <li><i class="bi bi-geo-alt me-2 text-brand"></i>12 Market Road, Indore, Madhya Pradesh 452001</li>
+      <div class="card card-soft reach-card"><div class="card-body">
+        <h2 class="h5 mb-3">Reach us</h2>
+        <ul class="list-unstyled mb-0 contact-list">
+          <li><span class="icon-chip" aria-hidden="true"><i class="bi bi-envelope"></i></span><span>support@technest.example</span></li>
+          <li><span class="icon-chip" aria-hidden="true"><i class="bi bi-telephone"></i></span><span>+91 98765 43210</span></li>
+          <li><span class="icon-chip" aria-hidden="true"><i class="bi bi-clock"></i></span><span>Mon to Sat, 10:00 to 19:00 IST</span></li>
+          <li><span class="icon-chip" aria-hidden="true"><i class="bi bi-geo-alt"></i></span><span>12 Market Road, Indore, Madhya Pradesh 452001</span></li>
         </ul>
       </div></div>
     </div>
     <div class="col-lg-7">
-      <div class="card"><div class="card-body" id="form-area">
-        <h2 class="h5">Send a message</h2>
+      <div class="card card-soft form-card"><div class="card-body" id="form-area">
+        <h2 class="h5 mb-3">Send a message</h2>
 
         <div id="form-success" class="alert alert-success d-none" role="status" tabindex="-1">
           <i class="bi bi-check-circle-fill me-1"></i>
@@ -106,12 +110,12 @@
             </div>
 
             <div class="col-12">
-              <button type="submit" class="btn btn-brand" id="submit-btn">
+              <button type="submit" class="btn btn-brand btn-lg submit-btn" id="submit-btn">
                 <span class="spinner-border spinner-border-sm me-1 d-none" id="submit-spinner" aria-hidden="true"></span>
                 <span id="submit-text">Send message</span>
               </button>
-              <p class="small text-secondary mt-3 mb-0">
-                <i class="bi bi-shield-lock me-1"></i>Privacy note: we use your details only to answer this message.
+              <p class="small text-secondary mt-3 mb-0 privacy-note">
+                <i class="bi bi-shield-lock me-1" aria-hidden="true"></i>Privacy note: we use your details only to answer this message.
                 This is a demo shop, so please do not enter real personal or payment information.
               </p>
             </div>
@@ -122,15 +126,15 @@
   </div>
 </main>
 <footer class="site-footer mt-5">
-  <div class="container py-4">
-    <div class="row gy-3">
+  <div class="container py-5">
+    <div class="row gy-4">
       <div class="col-md-5">
-        <div class="fw-bold fs-5"><i class="bi bi-cpu-fill me-1"></i>TechNest</div>
-        <p class="small mb-0 opacity-75">A demo tech shop built for the IntentGrid project. All names, prices and contact details are invented.</p>
+        <div class="footer-brand"><span class="brand-mark" aria-hidden="true"><i class="bi bi-cpu-fill"></i></span>TechNest</div>
+        <p class="small mb-0 footer-muted">A demo tech shop built for the IntentGrid project. All names, prices and contact details are invented.</p>
       </div>
       <div class="col-6 col-md-3">
-        <div class="fw-semibold mb-2">Pages</div>
-        <ul class="list-unstyled small mb-0">
+        <div class="footer-heading">Pages</div>
+        <ul class="list-unstyled small mb-0 footer-links">
           <li><a href="index.html">Home</a></li>
           <li><a href="products.html">Products</a></li>
           <li><a href="about.html">About</a></li>
@@ -138,12 +142,12 @@
         </ul>
       </div>
       <div class="col-6 col-md-4">
-        <div class="fw-semibold mb-2">Support hours</div>
-        <p class="small mb-0 opacity-75">Mon to Sat, 10:00 to 19:00 IST<br>Sunday closed</p>
+        <div class="footer-heading">Support hours</div>
+        <p class="small mb-0 footer-muted">Mon to Sat, 10:00 to 19:00 IST<br>Sunday closed</p>
       </div>
     </div>
-    <hr class="opacity-25">
-    <div class="small opacity-75">&copy; 2026 TechNest demo shop</div>
+    <hr class="footer-rule">
+    <div class="small footer-muted">&copy; 2026 TechNest demo shop</div>
   </div>
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>

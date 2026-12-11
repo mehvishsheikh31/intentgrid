@@ -11,7 +11,7 @@
 <body>
 <nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top">
   <div class="container">
-    <a class="navbar-brand fw-bold brand" href="index.html"><i class="bi bi-cpu-fill me-1"></i>TechNest</a>
+    <a class="navbar-brand fw-bold brand" href="index.html"><span class="brand-mark" aria-hidden="true"><i class="bi bi-cpu-fill"></i></span>TechNest</a>
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle menu">
       <span class="navbar-toggler-icon"></span>
     </button>
@@ -19,30 +19,35 @@
       <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
         <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
         <li class="nav-item"><a class="nav-link" href="products.html">Products</a></li>
-        <li class="nav-item"><a class="nav-link active" href="about.html">About</a></li>
-        <li class="nav-item ms-lg-2"><a class="btn btn-brand btn-sm" href="contact.html">Contact support</a></li>
+        <li class="nav-item"><a class="nav-link active" aria-current="page" href="about.html">About</a></li>
+        <li class="nav-item ms-lg-2 nav-cta-item"><a class="btn btn-brand btn-sm nav-cta" href="contact.html">Contact support</a></li>
       </ul>
     </div>
   </div>
 </nav>
-<main class="container py-4">
-  <h1 class="h2">About TechNest</h1>
-  <div class="row g-4">
-    <div class="col-lg-7">
+<header class="page-header">
+  <div class="container">
+    <h1 class="page-title mb-0">About TechNest</h1>
+  </div>
+</header>
+<main class="container page-main">
+  <div class="row g-4 align-items-stretch">
+    <div class="col-lg-7 about-intro">
       <p>TechNest is a small, invented tech shop that sells laptops, phones and accessories. We keep the range short, the prices fair and the support human.</p>
       <p>This site is the stand-in for a real small business website. Its contact form sends every customer message to the IntentGrid system, where the shop owner reviews it.</p>
     </div>
     <div class="col-lg-5">
-      <div class="card"><div class="card-body">
+      <div class="card card-soft h-100"><div class="card-body">
+        <span class="icon-chip mb-3" aria-hidden="true"><i class="bi bi-person-check"></i></span>
         <h2 class="h5">Shop owner</h2>
         <p class="mb-0 text-secondary">A one-person team who reads every message and approves every reply.</p>
       </div></div>
     </div>
   </div>
 
-  <h2 class="h4 mt-5">Our promises</h2>
-  <div class="table-responsive">
-    <table class="table align-middle">
+  <h2 class="section-title section">Our promises</h2>
+  <div class="card card-soft table-card"><div class="table-responsive">
+    <table class="table align-middle mb-0">
       <tbody>
         <tr><th scope="row" class="w-25">Shipping</th><td>Free on orders above &#8377;999. Delivery in 3 to 5 business days.</td></tr>
         <tr><th scope="row">Returns</th><td>7 days from delivery for unused items in original packaging.</td></tr>
@@ -51,36 +56,36 @@
         <tr><th scope="row">Support hours</th><td>Monday to Saturday, 10:00 to 19:00 IST. Sunday closed.</td></tr>
       </tbody>
     </table>
-  </div>
+  </div></div>
 
-  <h2 class="h4 mt-5">Reach us</h2>
+  <h2 class="section-title section">Reach us</h2>
   <div class="row g-4 align-items-start">
     <div class="col-lg-8">
-      <div class="table-responsive">
+      <div class="card card-soft table-card"><div class="table-responsive">
         <table class="table align-middle mb-0">
           <tbody>
             <tr>
-              <th scope="row" class="w-25"><i class="bi bi-envelope me-2"></i>Email</th>
+              <th scope="row" class="w-25"><i class="bi bi-envelope me-2" aria-hidden="true"></i>Email</th>
               <td><a href="mailto:support@technest.example">support@technest.example</a></td>
             </tr>
             <tr>
-              <th scope="row"><i class="bi bi-telephone me-2"></i>Phone</th>
+              <th scope="row"><i class="bi bi-telephone me-2" aria-hidden="true"></i>Phone</th>
               <td>+91 98765 43210 <span class="text-secondary">(Monday to Saturday, 10:00 to 19:00 IST)</span></td>
             </tr>
             <tr>
-              <th scope="row"><i class="bi bi-geo-alt me-2"></i>Address</th>
+              <th scope="row"><i class="bi bi-geo-alt me-2" aria-hidden="true"></i>Address</th>
               <td>12 Market Road, Indore, Madhya Pradesh 452001</td>
             </tr>
             <tr>
-              <th scope="row"><i class="bi bi-clock me-2"></i>Reply time</th>
+              <th scope="row"><i class="bi bi-clock me-2" aria-hidden="true"></i>Reply time</th>
               <td>We answer every message within one working day.</td>
             </tr>
           </tbody>
         </table>
-      </div>
+      </div></div>
     </div>
     <div class="col-lg-4">
-      <div class="card"><div class="card-body">
+      <div class="card card-soft card-cta"><div class="card-body">
         <h3 class="h5">Need help with an order?</h3>
         <p class="text-secondary">Send us a message and the shop owner will reply by email.</p>
         <a class="btn btn-brand" href="contact.html">Contact support</a>
@@ -89,15 +94,15 @@
   </div>
 </main>
 <footer class="site-footer mt-5">
-  <div class="container py-4">
-    <div class="row gy-3">
+  <div class="container py-5">
+    <div class="row gy-4">
       <div class="col-md-5">
-        <div class="fw-bold fs-5"><i class="bi bi-cpu-fill me-1"></i>TechNest</div>
-        <p class="small mb-0 opacity-75">A demo tech shop built for the IntentGrid project. All names, prices and contact details are invented.</p>
+        <div class="footer-brand"><span class="brand-mark" aria-hidden="true"><i class="bi bi-cpu-fill"></i></span>TechNest</div>
+        <p class="small mb-0 footer-muted">A demo tech shop built for the IntentGrid project. All names, prices and contact details are invented.</p>
       </div>
       <div class="col-6 col-md-3">
-        <div class="fw-semibold mb-2">Pages</div>
-        <ul class="list-unstyled small mb-0">
+        <div class="footer-heading">Pages</div>
+        <ul class="list-unstyled small mb-0 footer-links">
           <li><a href="index.html">Home</a></li>
           <li><a href="products.html">Products</a></li>
           <li><a href="about.html">About</a></li>
@@ -105,12 +110,12 @@
         </ul>
       </div>
       <div class="col-6 col-md-4">
-        <div class="fw-semibold mb-2">Support hours</div>
-        <p class="small mb-0 opacity-75">Mon to Sat, 10:00 to 19:00 IST<br>Sunday closed</p>
+        <div class="footer-heading">Support hours</div>
+        <p class="small mb-0 footer-muted">Mon to Sat, 10:00 to 19:00 IST<br>Sunday closed</p>
       </div>
     </div>
-    <hr class="opacity-25">
-    <div class="small opacity-75">&copy; 2026 TechNest demo shop</div>
+    <hr class="footer-rule">
+    <div class="small footer-muted">&copy; 2026 TechNest demo shop</div>
   </div>
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
