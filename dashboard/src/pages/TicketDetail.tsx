@@ -1,5 +1,7 @@
 import { ArrowLeft, Mail, Phone, RefreshCw, User } from "lucide-react";
+import { useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
+import { toast } from "sonner";
 import { ComplianceCard } from "@/components/agents/ComplianceCard";
 import { ResponseCard } from "@/components/agents/ResponseCard";
 import { RiskCard } from "@/components/agents/RiskCard";
@@ -10,6 +12,7 @@ import { DraftEditor } from "@/components/tickets/DraftEditor";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
+import { useReprocess } from "@/hooks/useTicketActions";
 import { useTicket, useTicketRuns } from "@/hooks/useTickets";
 import { ApiError } from "@/lib/api";
 import { prettyCategory } from "@/lib/constants";
@@ -20,6 +23,13 @@ export default function TicketDetail() {
   const ticketQ = useTicket(id);
   const runsQ = useTicketRuns(id);
   const t = ticketQ.data;
+  const reprocess = useReprocess(Number(id));
+  const { refetch: refetchRuns } = runsQ;
+
+  // Reload the agent cards and timeline when the status changes.
+  useEffect(() => {
+    if (t?.status) void refetchRuns();
+  }, [t?.status, refetchRuns]);
 
   const back = (
     <Button asChild variant="ghost" size="sm" className="-ml-2">
@@ -72,7 +82,24 @@ export default function TicketDetail() {
             <span className="font-mono">#{t.id}</span> · received {formatDateTime(t.created_at)}
           </p>
         </div>
-        <StatusBadge status={t.status} />
+        <div className="flex items-center gap-2">
+          <StatusBadge status={t.status} />
+          {(t.status === "workflow_failed" || t.status === "needs_manual_reply") && (
+            <Button
+              variant="outline"
+              size="sm"
+              disabled={reprocess.isPending}
+              onClick={() =>
+                reprocess.mutate(undefined, {
+                  onSuccess: () => toast.success("Reprocessing started"),
+                  onError: (err) => toast.error(err.message),
+                })
+              }
+            >
+              <RefreshCw /> {reprocess.isPending ? "Starting..." : "Reprocess"}
+            </Button>
+          )}
+        </div>
       </div>
 
       <div className="grid gap-4 lg:grid-cols-2">

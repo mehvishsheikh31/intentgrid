@@ -95,3 +95,9 @@ def test_non_retryable_error_fails_fast(monkeypatch, sleeps):
         llm.generate_structured("p", Demo)
     assert len(calls) == 1
     assert sleeps == []
+
+def test_429_raises_quota_error(monkeypatch):
+    script(monkeypatch, [FakeAPIError(429)] * 4)
+    with pytest.raises(llm.LLMQuotaError):
+        llm.generate_structured("p", Demo)
+    assert llm.get_daily_count() == 4

@@ -1,3 +1,4 @@
+import logging
 import re
 import time
 from datetime import datetime, timezone
@@ -8,6 +9,7 @@ from pydantic import BaseModel, ValidationError
 from app.config import settings
 
 T = TypeVar("T", bound=BaseModel)
+logger = logging.getLogger("intentgrid.llm")
 
 MAX_RETRIES = 3  # retries after the first try, for 429 and 5xx errors
 BASE_DELAY = 1.0  # seconds; doubles each retry: 1, 2, 4
@@ -15,6 +17,10 @@ BASE_DELAY = 1.0  # seconds; doubles each retry: 1, 2, 4
 
 class LLMError(Exception):
     """Any LLM failure the workflow should treat as workflow_failed."""
+
+
+class LLMQuotaError(LLMError):
+    """Gemini still answers 429 after all retries."""
 
 
 # ---- daily counter (in memory; resets at UTC midnight or on restart) ----
@@ -86,11 +92,17 @@ def _request(prompt: str, system: str | None, schema: type[BaseModel]) -> str:
     for attempt in range(MAX_RETRIES + 1):
         _bump_daily()  # every real request counts against the daily quota
         try:
+            logger.info("gemini_request daily_count=%s", get_daily_count())
             return _call_gemini(prompt, system, schema)
         except Exception as exc:
             if not _is_retryable(exc):
                 raise LLMError(f"LLM call failed: {exc}") from exc
             if attempt == MAX_RETRIES:
+                if exc.code == 429:
+                    logger.warning("gemini_quota_exhausted daily_count=%s", get_daily_count())
+                    raise LLMQuotaError(
+                        "Gemini quota is used up (429). Press Reprocess later."
+                    ) from exc
                 raise LLMError(
                     f"LLM unavailable after {MAX_RETRIES} retries: {exc}"
                 ) from exc

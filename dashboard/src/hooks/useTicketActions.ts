@@ -26,3 +26,15 @@ export function useApprove(ticketId: number) {
     },
   });
 }
+
+export function useReprocess(ticketId: number) {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: () => api<unknown>(`/api/tickets/${ticketId}/reprocess`, { method: "POST" }),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["ticket", String(ticketId)] });
+      qc.invalidateQueries({ queryKey: ["tickets"] });
+      qc.invalidateQueries({ queryKey: ["stats"] });
+    },
+  });
+}
