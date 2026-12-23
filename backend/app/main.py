@@ -1,9 +1,15 @@
-﻿from fastapi import Depends, FastAPI
+import logging
+import time
+
+from fastapi import Depends, FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
 from slowapi.errors import RateLimitExceeded
+from sqlalchemy.exc import OperationalError
 
 from app.auth import require_owner
 from app.config import settings
+from app.logging_config import setup_logging
 from app.routers import auth, contact, discord, internal, policies, reprocess, stats, tickets
 from app.security import (
     limiter,
@@ -12,7 +18,27 @@ from app.security import (
     unhandled_error_handler,
 )
 
+setup_logging()
+logger = logging.getLogger("intentgrid.http")
+
 app = FastAPI(title="IntentGrid API")
+
+
+@app.middleware("http")
+async def log_requests(request: Request, call_next):
+    start = time.perf_counter()
+    response = await call_next(request)
+    ms = (time.perf_counter() - start) * 1000
+    logger.info("method=%s path=%s status=%s ms=%.0f",
+                request.method, request.url.path, response.status_code, ms)
+    return response
+
+
+@app.exception_handler(OperationalError)
+async def database_error_handler(request: Request, exc: OperationalError):
+    logger.error("Database unavailable on path=%s (%s)", request.url.path, type(exc.orig).__name__)
+    return JSONResponse(status_code=503,
+                        content={"detail": "Database is busy. Please try again in a moment."})
 
 app.state.limiter = limiter
 app.add_exception_handler(RateLimitExceeded, rate_limit_handler)
